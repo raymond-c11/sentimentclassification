@@ -6,6 +6,8 @@ export interface Tweet {
   createdAt?: string;
   likes?: number;
   retweets?: number;
+  authorName?: string;
+  authorUsername?: string;
 }
 
 export interface AnalyzedTweet extends Tweet {

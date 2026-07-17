@@ -11,6 +11,8 @@ export async function searchRecentTweets(
     query,
     max_results: "100",
     "tweet.fields": "created_at,public_metrics",
+    expansions: "author_id",
+    "user.fields": "name,username",
   });
 
   const res = await fetch(`${SEARCH_URL}?${params}`, {
@@ -24,11 +26,20 @@ export async function searchRecentTweets(
   }
 
   const json = await res.json();
-  return (json.data ?? []).map((t: any) => ({
-    id: t.id,
-    text: t.text,
-    createdAt: t.created_at,
-    likes: t.public_metrics?.like_count,
-    retweets: t.public_metrics?.retweet_count,
-  }));
+  const users = new Map<string, any>(
+    (json.includes?.users ?? []).map((u: any) => [u.id, u])
+  );
+
+  return (json.data ?? []).map((t: any) => {
+    const author = users.get(t.author_id);
+    return {
+      id: t.id,
+      text: t.text,
+      createdAt: t.created_at,
+      likes: t.public_metrics?.like_count,
+      retweets: t.public_metrics?.retweet_count,
+      authorName: author?.name,
+      authorUsername: author?.username,
+    };
+  });
 }

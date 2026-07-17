@@ -1,7 +1,10 @@
-# Market Sentiment Analyzer
+# MarketMood
 
-A Next.js app that analyzes market sentiment on X (Twitter) for any ticker or
-topic. Refactored from the original Colab notebook (kept in [`colab/`](colab/)).
+By Raymond, Bryce, Gregory, Bennett & Andrew.
+
+A Next.js app that reads the mood of X (Twitter) for any stock, ticker, or
+topic — with an X-style interface and an AI analyst report. Refactored from
+the original Colab notebook (kept in [`colab/`](colab/)).
 
 ## How it works
 

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Market Sentiment Analyzer",
+  title: "MarketMood — what X thinks about any stock",
   description:
-    "Sentiment analysis of recent X posts using VADER and an OpenAI judge.",
+    "Type a ticker or topic and get the mood of the latest posts on X, plus an AI analyst report.",
 };
 
 export default function RootLayout({
