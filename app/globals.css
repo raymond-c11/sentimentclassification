@@ -80,34 +80,6 @@ button.primary:disabled {
   cursor: default;
 }
 
-details.keys {
-  margin: 14px 0 0;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--panel);
-}
-
-details.keys summary {
-  cursor: pointer;
-  padding: 10px 14px;
-  color: var(--muted);
-  font-size: 0.9rem;
-  user-select: none;
-}
-
-details.keys .fields {
-  display: grid;
-  gap: 10px;
-  padding: 0 14px 14px;
-}
-
-details.keys label {
-  font-size: 0.8rem;
-  color: var(--muted);
-  display: grid;
-  gap: 4px;
-}
-
 .error {
   background: rgba(231, 76, 60, 0.12);
   border: 1px solid var(--negative);

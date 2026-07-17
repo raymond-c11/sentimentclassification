@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   }
 
   const query = String(payload.query ?? "").trim();
-  const openaiKey = String(payload.openaiKey ?? "") || process.env.OPENAI_API_KEY;
+  const openaiKey = process.env.OPENAI_API_KEY;
   const model = String(payload.model ?? "") || DEFAULT_MODEL;
   const overallScore = Number(payload.overallScore);
   const tweets: AnalyzedTweet[] = Array.isArray(payload.tweets)
@@ -30,8 +30,11 @@ export async function POST(req: Request) {
   }
   if (!openaiKey) {
     return NextResponse.json(
-      { error: "Missing OpenAI API key. Add it under API keys." },
-      { status: 400 }
+      {
+        error:
+          "Server is not configured: set the OPENAI_API_KEY environment variable.",
+      },
+      { status: 500 }
     );
   }
 

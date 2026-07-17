@@ -19,14 +19,16 @@ topic. Refactored from the original Colab notebook (kept in [`colab/`](colab/)).
 
 ## API keys
 
-Users can paste their own OpenAI API key and X bearer token into the
-collapsible **API keys** panel — they are sent per request and never stored.
-Alternatively, the deployer can set server-side fallbacks:
+The server reads its keys from environment variables — visitors are never
+asked for keys:
 
 | Env var | Purpose |
 | --- | --- |
-| `OPENAI_API_KEY` | Used when the visitor leaves the OpenAI key blank |
-| `X_BEARER_TOKEN` | Used when the visitor leaves the X token blank |
+| `OPENAI_API_KEY` | OpenAI API key used for classification and reports |
+| `X_BEARER_TOKEN` | X API v2 bearer token used for tweet search |
+
+For local dev, put them in `.env.local`. On Vercel, add them under
+Project → Settings → Environment Variables.
 
 Note: the X search endpoint requires a paid API tier (Basic or above).
 

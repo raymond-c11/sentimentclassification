@@ -16,8 +16,6 @@ function scoreLabel(score: number): Sentiment {
 
 export default function Home() {
   const [query, setQuery] = useState("");
-  const [openaiKey, setOpenaiKey] = useState("");
-  const [xBearerToken, setXBearerToken] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AnalyzeResult | null>(null);
@@ -37,7 +35,7 @@ export default function Home() {
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, openaiKey, xBearerToken }),
+        body: JSON.stringify({ query }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? `Request failed (${res.status})`);
@@ -51,7 +49,6 @@ export default function Home() {
           query: data.query,
           overallScore: data.overallScore,
           tweets: data.tweets,
-          openaiKey,
         }),
       });
       const repData = await repRes.json();
@@ -93,36 +90,6 @@ export default function Home() {
               : "Analyze"}
         </button>
       </form>
-
-      <details className="keys">
-        <summary>API keys</summary>
-        <div className="fields">
-          <label>
-            OpenAI API key
-            <input
-              type="password"
-              value={openaiKey}
-              onChange={(e) => setOpenaiKey(e.target.value)}
-              placeholder="sk-…"
-              autoComplete="off"
-            />
-          </label>
-          <label>
-            X API bearer token
-            <input
-              type="password"
-              value={xBearerToken}
-              onChange={(e) => setXBearerToken(e.target.value)}
-              placeholder="AAAA…"
-              autoComplete="off"
-            />
-          </label>
-          <span className="hint">
-            Keys are used only for this analysis and are never stored. Leave
-            blank to use the server&apos;s configured keys, if any.
-          </span>
-        </div>
-      </details>
 
       {error && <div className="error">{error}</div>}
       {phase === "analyzing" && (

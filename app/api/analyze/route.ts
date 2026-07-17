@@ -20,9 +20,8 @@ export async function POST(req: Request) {
   }
 
   const query = String(payload.query ?? "").trim();
-  const openaiKey = String(payload.openaiKey ?? "") || process.env.OPENAI_API_KEY;
-  const bearerToken =
-    String(payload.xBearerToken ?? "") || process.env.X_BEARER_TOKEN;
+  const openaiKey = process.env.OPENAI_API_KEY;
+  const bearerToken = process.env.X_BEARER_TOKEN;
   const model = String(payload.model ?? "") || DEFAULT_MODEL;
 
   if (!query) {
@@ -31,16 +30,13 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   }
-  if (!bearerToken) {
+  if (!bearerToken || !openaiKey) {
     return NextResponse.json(
-      { error: "Missing X API bearer token. Add it under API keys." },
-      { status: 400 }
-    );
-  }
-  if (!openaiKey) {
-    return NextResponse.json(
-      { error: "Missing OpenAI API key. Add it under API keys." },
-      { status: 400 }
+      {
+        error:
+          "Server is not configured: set the OPENAI_API_KEY and X_BEARER_TOKEN environment variables.",
+      },
+      { status: 500 }
     );
   }
 
